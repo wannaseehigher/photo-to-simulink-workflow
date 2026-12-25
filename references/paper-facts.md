@@ -1,8 +1,9 @@
 # SimuGen 论文精读事实表（供溯源）
 
 来源：SimuGen: Multi-modal Agentic Framework for Constructing Block Diagram-Based Simulation Models，
-arXiv:2506.15695。PDF 存于 `C:/Users/Administrator/WorkBuddy/2026-12-17-21-48-02/papers/simugen.pdf`，
-文本提取于同目录 `simugen_read/content.md`（1039 行）。所有数字均逐段核对过原文。
+arXiv:2506.15695（https://arxiv.org/abs/2506.15695 ）。PDF 当前存于本机
+`C:/Users/Administrator/WorkBuddy/2026-12-17-21-48-02/papers/simugen.pdf`（**本机路径，换机器请从
+arXiv 重新下载**），文本提取于同目录 `simugen_read/content.md`（1039 行）。所有数字均逐段核对过原文。
 
 ## 核心数据（已核实，可放心引用）
 

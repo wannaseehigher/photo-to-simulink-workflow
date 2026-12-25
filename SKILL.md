@@ -24,7 +24,11 @@ triggers:
 
 ## 一句话心法
 
-**照片定拓扑、层级定边界、参数定行为、知识库定端口、双闭环兜底、MCP 落地。**
+**照片定拓扑、层级定边界、参数定行为、知识库定端口、双闭环兜底、MCP 落地、主干物理+旁路标签。**
+
+最后一句是**布线规整的铁律**（阶段 3.5，纯视觉层）：算法主干用物理直连保住可读的流向，观测旁路与跨级扇出用 Goto/From 标签避免绕线；只动摆位和走线方式，**绝不改信号连接关系与任何参数**。官方 API（arrangeSystem / routeLine / 延迟布线）+ 完整坐标模板见执行层 skill 的 `references/layout_and_routing.md`。
+
+**建模规范基线**：从拍照到交付的每一层都受 MAB v6.0（原 MAAB）建模规范约束——命名字符、信号流方向、模块尺寸、字号、Goto/From 作用域、禁止悬空线与重叠交叉等，完整 167 条速查表与官方 PDF 在执行层 skill 的 `references/modeling_guidelines_full.md` 与 `references/mab_guidelines_v6.pdf`。遇到"图这样画合不合规"的疑问，先查速查表 ⭐ 条目，再查 PDF 逐字原文，不凭印象作答。
 
 ## 本方法论的来路与可信度（回答"为什么信这套"时先读这里）
 
@@ -54,6 +58,7 @@ triggers:
 阶段0 输入闸门 → 阶段1A 列Block → 阶段1B 解析连线
      → 阶段2 Reviewer(8项合规) ──false──► [闭环一] 定向放大原图重认 → 回阶段1
      → 阶段3 Builder(MCP直连)
+     → 阶段3.5 布局布线(主干物理+旁路标签, 不改逻辑)
      → 阶段4 Executor+Debug ──Investigator_error──► [闭环二] 重审连线描述 → 回阶段1B/2
      → 阶段5 Report Writer(四段式)
 ```
@@ -96,3 +101,5 @@ triggers:
 
 - `references/methodology.md` — 六阶段每阶段的完整思维链、决策依据、常见失败模式。
 - `references/paper-facts.md` — SimuGen 论文精读核实的数据、附录 C 判决细节、来源与已知局限，供溯源。
+- 布线规范（阶段 3.5）在**执行层 skill** `simulink-screenshot-to-model/references/layout_and_routing.md`，本总纲不重复。
+- 完整建模规范（MAB v6.0，167 条 + 官方 PDF）在**执行层 skill** `simulink-screenshot-to-model/references/modeling_guidelines_full.md` 与 `references/mab_guidelines_v6.pdf`，本总纲不重复。
