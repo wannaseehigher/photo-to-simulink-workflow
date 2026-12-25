@@ -56,9 +56,17 @@ flowchart LR
 ├── SKILL.md                    # skill 入口：心法、流水线、交互契约
 ├── references/
 │   ├── methodology.md          # 六阶段每阶段的完整思维链与判决依据
-│   └── paper-facts.md          # SimuGen 论文精读核实的数据与已知局限
+│   ├── paper-facts.md          # SimuGen 论文精读核实的数据与已知局限
+├── scripts/
+│   ├── crop_zoom.py            # 闭环一定向裁切放大（两步网格定位法）
+│   └── check_slx.m             # .slx 交付验收：悬空线/未连接端口/重叠/交叉 4 项检查
 └── (执行层 skill 另有 layout_and_routing.md、modeling_guidelines_full.md 等)
 ```
+
+### 工具脚本（判断归 agent、机械归脚本）
+
+- **crop_zoom.py**：Reviewer 指出问题区域后，先 `--grid` 生成坐标网格图定位，再按相对坐标裁切放大原图对应区域，替代"重看整图"。
+- **check_slx.m**：交付前只读检查悬空线、未连接端口、模块重叠、连线交叉，输出结构化报告与 `pass` 布尔闸门。MATLAB R2024b 实测通过。
 
 ## 使用
 

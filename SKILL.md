@@ -103,3 +103,13 @@ triggers:
 - `references/paper-facts.md` — SimuGen 论文精读核实的数据、附录 C 判决细节、来源与已知局限，供溯源。
 - 布线规范（阶段 3.5）在**执行层 skill** `simulink-screenshot-to-model/references/layout_and_routing.md`，本总纲不重复。
 - 完整建模规范（MAB v6.0，167 条 + 官方 PDF）在**执行层 skill** `simulink-screenshot-to-model/references/modeling_guidelines_full.md` 与 `references/mab_guidelines_v6.pdf`，本总纲不重复。
+
+## Bundled scripts（确定性工具，判断归 agent、机械归脚本）
+
+- `scripts/crop_zoom.py` — **闭环一定向放大专用**。两步定位法：先 `--grid` 生成带相对坐标刻度的网格图，
+  读出问题区域坐标后用 `--unit frac --region x,y,w,h` 裁切放大（默认 3x LANCZOS，带 margin 防切边）。
+  需 Pillow；本机专用解释器 `D:\instal\venvs\simulink-skill-tools\Scripts\python.exe`。
+- `scripts/check_slx.m` — **阶段 3.5 / 阶段 5 交付验收专用**。只读检查 4 项：悬空线、未连接端口、
+  模块重叠、连线交叉（分支线共享端点不算交叉）。`result = check_slx('model')` 返回结构体并打印报告，
+  `result.pass` 为布尔闸门。已在 MATLAB R2024b 实测：悬空线、4 处未连接端口、重叠对、真实交叉与
+  分支线不误报均验证通过。
