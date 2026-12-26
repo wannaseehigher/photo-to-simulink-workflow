@@ -101,6 +101,12 @@ BlockA (类型) PortX (相关参数设置) <-> BlockB (类型) PortY (相关参�
 【增量】优先用 MATLAB MCP 直连（`mcp__matlab__evaluate_matlab_code` / `model_edit`），
 少一层 Python 中间环节，报错能立即读、立即改。MCP 未 trust 时回退 Python matlab.engine 脚本。
 
+【已知坑（端到端实测 2026-12-26）】Goto/From 的标签参数名是 **`GotoTag`**，不是 `Tag`——
+`'Tag'` 是所有 Simulink 对象都有的通用元数据属性，`add_block(...,'Tag','fb')` **不报错但静默无效**，
+图标仍显示默认 `[A]`。症状：截图与 `get_param(blk,'Tag')` 存储值矛盾。判决：查
+`get_param(blk,'DialogParameters')` 确认真实参数名；Goto/From 用 `GotoTag`，Rate Limiter 在
+`simulink/Discontinuities` 库（不在 Continuous）。
+
 【硬边界】结构复现 ≠ 行为复现。论文的准确率定义（公式1）是 block 匹配率与 connection 匹配率的
 平均，不涉及物理行为。增益值/传递函数系数等行为参数不在论文范围内：只有用户明确提供才写入，
 并声明这是超出论文的扩展。未经确认绝不用猜测值 set_param。
